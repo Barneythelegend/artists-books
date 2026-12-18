@@ -7,7 +7,39 @@
   <title>藝術家之書期末作品分享｜線上閱讀</title>
   <link rel="stylesheet" href="./styles.css">
   <style>
+    :root { --masthead-height: 76px; }
+
     .masthead-inner { column-gap: clamp(.4rem, 2vw, .75rem); }
+
+    .masthead-names {
+      position: relative;
+      min-width: 0;
+      padding-block: 8px 15px;
+    }
+
+    .masthead-names .series {
+      padding: 0;
+      color: var(--muted);
+      font-size: .8125rem;
+    }
+
+    .masthead-names .series::after { content: none; }
+
+    .masthead-names::after {
+      content: '';
+      position: absolute;
+      inset-inline-start: 0;
+      bottom: 7px;
+      width: 42px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--ink) 33%, var(--accent) 33% 66%, var(--ochre) 66%);
+    }
+
+    .work-title {
+      margin: 2px 0 0;
+      font: 700 clamp(1.125rem, 2vw, 1.5rem)/1.25 var(--serif);
+      letter-spacing: .04em;
+    }
 
     .masthead-credit {
       flex: none;
@@ -24,7 +56,10 @@
 <body>
   <header class="masthead">
     <div class="masthead-inner">
-      <h1 class="series" id="book-title">藝術家之書期末作品分享</h1>
+      <div class="masthead-names">
+        <p class="series" id="book-title">藝術家之書期末作品分享</p>
+        <h1 class="work-title">把日子摺進書裡</h1>
+      </div>
       <p class="masthead-credit">化工三 謝尚言</p>
     </div>
   </header>
