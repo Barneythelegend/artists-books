@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f0e2">
+  <title>藝術家之書期末作品分享｜線上閱讀</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./book.js"></script>
+  <script defer src="./reader.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <h1 class="series" id="book-title">藝術家之書期末作品分享</h1>
+    </div>
+  </header>
+
+  <main>
+    <div class="reader">
+      <section class="reading-area" aria-label="線上翻閱">
+        <div class="stage">
+          <div class="book" id="book" aria-label="書頁"></div>
+        </div>
+        <nav class="controls" aria-label="翻頁控制">
+          <button id="prev" class="control" type="button" aria-keyshortcuts="ArrowLeft">上一頁</button>
+          <span id="counter" class="counter" role="status"></span>
+          <button id="next" class="control" type="button" aria-keyshortcuts="ArrowRight">下一頁</button>
+          <p class="reading-hint">用鍵盤方向鍵或在書頁上左右滑動翻頁</p>
+          <button id="open-index" class="control index-control" type="button" aria-haspopup="dialog" aria-controls="index-dialog">目錄</button>
+        </nav>
+      </section>
+
+      <div class="notes-column">
+        <aside class="notes" aria-label="創作筆記">
+          <div class="notes-head">
+            <span class="notes-label">創作筆記</span>
+            <button id="enlarge" class="text-button" type="button" aria-haspopup="dialog">放大書頁</button>
+          </div>
+          <div id="note-tabs" class="note-tabs" aria-label="選擇書頁筆記" hidden></div>
+          <div id="current-note" tabindex="0" aria-label="當頁筆記">
+            <p class="note-position" id="note-position"></p>
+            <h2 id="note-title"></h2>
+            <p class="note-story" id="note-story" hidden></p>
+            <ul class="annotations" id="annotations" aria-label="書頁註解" hidden></ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <noscript><p>請開啟 JavaScript 以翻閱書頁。</p></noscript>
+  </main>
+
+  <dialog id="index-dialog" aria-labelledby="index-title">
+    <div class="dialog-head">
+      <h2 id="index-title">書頁目錄</h2>
+      <form method="dialog"><button class="control" type="submit">關閉</button></form>
+    </div>
+    <ol id="index-pages" class="index-pages"></ol>
+  </dialog>
+
+  <dialog id="image-dialog" aria-labelledby="image-title">
+    <div class="dialog-head">
+      <h2 id="image-title">書頁放大</h2>
+      <form method="dialog"><button class="control" type="submit">關閉</button></form>
+    </div>
+    <div id="image-modes" class="note-tabs image-modes" aria-label="放大範圍" hidden>
+      <button class="note-tab" id="view-page" type="button" aria-pressed="true">單頁</button>
+      <button class="note-tab" id="view-spread" type="button" aria-pressed="false">跨頁原圖</button>
+    </div>
+    <div id="image-content"></div>
+  </dialog>
+</body>
+</html>
