@@ -41,13 +41,44 @@
       letter-spacing: .04em;
     }
 
+    .masthead-actions {
+      display: flex;
+      align-items: center;
+      gap: clamp(.5rem, 2vw, 1.25rem);
+      margin-inline-start: auto;
+    }
+
     .masthead-credit {
-      flex: none;
-      margin: 0 0 0 auto;
+      margin: 0;
       color: var(--muted);
       font-size: .875rem;
       font-weight: 600;
       white-space: nowrap;
+    }
+
+    .concept-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 3px 11px;
+      font-size: .9rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .concept-link:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 560px) {
+      .masthead-actions {
+        flex-direction: column-reverse;
+        align-items: flex-end;
+        gap: 3px;
+        padding-block: 5px;
+      }
     }
   </style>
   <script defer src="./book.js"></script>
@@ -58,9 +89,12 @@
     <div class="masthead-inner">
       <div class="masthead-names">
         <p class="series" id="book-title">藝術家之書期末作品分享</p>
-        <h1 class="work-title">把日子摺進書裡</h1>
+        <h1 class="work-title">把日子折進書裡</h1>
       </div>
-      <p class="masthead-credit">化工三 謝尚言</p>
+      <div class="masthead-actions">
+        <a class="control concept-link" href="./concept.html">創作理念</a>
+        <p class="masthead-credit">化工三 謝尚言</p>
+      </div>
     </div>
   </header>
 
